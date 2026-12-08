@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery — Virtual Photography &amp; Game Screenshots by Rwyn</title>
+<meta name="description" content="Curated virtual photography and in-game screenshots by Rwyn — cinematic frames from Arknights: Endfield, Zenless Zone Zero, Death Stranding, Devil May Cry 5 and more.">
+<meta name="keywords" content="virtual photography, game screenshots, rwyn gallery, arknights endfield screenshots, zenless zone zero screenshots, death stranding screenshots, dmc 5 screenshots, gaming photography">
+<meta name="author" content="Rwyn">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#06050a">
+<link rel="icon" type="image/png" href="../assets/img/logo.png">
+<link rel="canonical" href="https://rwyn.app/gallery/">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rwyn.app/gallery/">
+<meta property="og:site_name" content="Rwyn's Stuff">
+<meta property="og:title" content="Gallery — Virtual Photography &amp; Game Screenshots by Rwyn">
+<meta property="og:description" content="Curated virtual photography and in-game screenshots by Rwyn — cinematic frames and moments from games.">
+<meta property="og:image" content="https://rwyn.app/assets/img/gallery_img/ArknightsEndfield-26.jpg">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter Cards -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://rwyn.app/gallery/">
+<meta name="twitter:title" content="Gallery — Virtual Photography &amp; Game Screenshots by Rwyn">
+<meta name="twitter:description" content="Curated virtual photography and in-game screenshots by Rwyn — cinematic frames and moments from games.">
+<meta name="twitter:image" content="https://rwyn.app/assets/img/gallery_img/ArknightsEndfield-26.jpg">
+
+<!-- Structured Data (Schema.org JSON-LD) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ImageGallery",
+      "@id": "https://rwyn.app/gallery/#gallery",
+      "url": "https://rwyn.app/gallery/",
+      "name": "Rwyn Virtual Photography Gallery",
+      "description": "Curated virtual photography and cinematic in-game screenshots captured by Rwyn.",
+      "author": {
+        "@type": "Person",
+        "name": "Rwyn",
+        "url": "https://rwyn.app/"
+      },
+      "isPartOf": {
+        "@id": "https://rwyn.app/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://rwyn.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Gallery",
+          "item": "https://rwyn.app/gallery/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="../assets/css/site.css" rel="stylesheet">
+<style>
+  /* Restore normal system cursor on Gallery page only */
+  *, *::before, *::after{ cursor:auto; }
+  a, button, .reel-card, .frame-card{ cursor:pointer; }
+  .cursor-glow{ display:none !important; }
+
+  /* Deep obsidian cinema canvas so screenshots pop with maximum color & contrast */
+  html, body{ background:#06050a; }
+  canvas#field{ opacity:.18; }
+  .ambient-glow{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(60vw 40vh at 18% 0%, rgba(155, 109, 255, .10), transparent 70%),
+      radial-gradient(50vw 35vh at 85% 5%, rgba(79, 195, 255, .07), transparent 70%);
+  }
+
+  header.page-head{
+    position:relative; z-index:2;
+    max-width:1600px; margin:0 auto;
+    padding:5.5vh 4vw 1.8vh;
+    display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:20px;
+  }
+  .head-left{ display:flex; flex-direction:column; gap:6px; }
+  .head-sub{
+    font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.08em;
+    color:var(--text-dim); opacity:.8;
+  }
+  header.page-head nav.main-nav ul{ gap:26px; }
+
+  /* Controls bar: game filters + view mode + shuffle */
+  .gallery-bar{
+    position:relative; z-index:2;
+    max-width:1600px; margin:0 auto;
+    padding:14px 4vw 24px;
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px;
+    border-bottom:1px solid rgba(255, 255, 255, 0.06);
+  }
+  .filter-group, .view-group{
+    display:flex; align-items:center; flex-wrap:wrap; gap:8px;
+  }
+  .g-btn{
+    font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:.04em;
+    color:var(--text-dim); background:rgba(255, 255, 255, 0.03);
+    border:1px solid rgba(255, 255, 255, 0.1); border-radius:7px;
+    padding:6px 12px; cursor:pointer;
+    transition:color .2s ease, background .2s ease, border-color .2s ease;
+  }
+  .g-btn:hover{
+    color:var(--text); background:rgba(155, 109, 255, 0.12); border-color:rgba(155, 109, 255, 0.4);
+  }
+  .g-btn.active{
+    color:var(--text); background:rgba(155, 109, 255, 0.22); border-color:rgba(155, 109, 255, 0.7);
+  }
+  .g-btn .cnt{ opacity:.55; margin-left:4px; }
+  .g-divider{ width:1px; height:18px; background:rgba(255,255,255,.1); margin:0 2px; }
+
+  /* Film-frame gallery container */
+  .gallery-wrap{
+    position:relative; z-index:2;
+    max-width:1600px; margin:0 auto;
+    padding:26px 4vw 10vh;
+  }
+  .gallery-wrap.is-reel{
+    max-width:100%;
+    padding:24px 0 10vh;
+  }
+
+  /* ---- REEL MODE (Default): alternating horizontal film strips ---- */
+  .reel-wrap{
+    display:flex; flex-direction:column; gap:16px;
+    overflow:hidden;
+    -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+    mask-image:linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  }
+  .reel-row{
+    display:flex; width:100%; overflow:hidden;
+  }
+  .reel-track{
+    display:flex; gap:14px; padding-right:14px; width:max-content;
+    will-change:transform;
+  }
+
+  .reel-card{
+    position:relative; flex:0 0 auto;
+    width:clamp(240px, 23vw, 370px);
+    aspect-ratio:16 / 9;
+    border-radius:5px; overflow:hidden;
+    background:#0d0c14;
+    border:1px solid rgba(255, 255, 255, 0.08);
+    cursor:pointer;
+    transition:border-color .25s ease, box-shadow .25s ease, opacity .25s ease;
+  }
+  .reel-card::after{
+    content:''; position:absolute; left:0; bottom:0; height:2px; width:100%;
+    background:linear-gradient(90deg, var(--purple), var(--blue));
+    transform:scaleX(0); transform-origin:left center;
+    opacity:0; pointer-events:none;
+    transition:transform 0s linear, opacity .15s ease;
+  }
+  .reel-card.is-charging::after{
+    transform:scaleX(1); opacity:.9;
+    transition:transform 1.5s linear, opacity .15s ease;
+  }
+  .reel-card img{
+    width:100%; height:100%; object-fit:cover; display:block;
+    opacity:0; transition:opacity .4s ease, transform .45s cubic-bezier(.16,1,.3,1);
+  }
+  .reel-card img.loaded{ opacity:1; }
+  .reel-card:hover{
+    border-color:rgba(155, 109, 255, 0.7);
+    box-shadow:0 0 28px -8px rgba(155, 109, 255, 0.6);
+  }
+  .reel-card:hover img{ transform:scale(1.03); }
+
+  /* Floating hover zoom preview + blurred backdrop (pointer-events: none => zero flicker!) */
+  .hover-stage{
+    position:fixed; inset:0; z-index:60;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+    background:rgba(5, 4, 10, 0.56);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    opacity:0; pointer-events:none;
+    transition:opacity .24s cubic-bezier(.16,1,.3,1);
+  }
+  .hover-stage.open{ opacity:1; }
+  .hover-stage-frame{
+    width:min(64vw, 900px); max-height:70vh;
+    aspect-ratio:16 / 9;
+    border-radius:8px; overflow:hidden;
+    background:#0a0912;
+    border:1px solid rgba(155, 109, 255, 0.45);
+    box-shadow:0 32px 90px -20px rgba(0, 0, 0, 0.92), 0 0 60px -24px rgba(155, 109, 255, 0.55);
+    transform:scale(.94);
+    transition:transform .28s cubic-bezier(.16,1,.3,1);
+  }
+  .hover-stage.open .hover-stage-frame{ transform:scale(1); }
+  .hover-stage-frame img{
+    width:100%; height:100%; object-fit:contain; display:block;
+  }
+  .hover-stage-meta{
+    font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:.05em;
+    color:rgba(233, 228, 255, 0.82);
+    background:rgba(10, 8, 20, 0.72);
+    border:1px solid rgba(255, 255, 255, 0.1);
+    padding:5px 12px; border-radius:999px;
+  }
+  @media(hover:none){
+    .hover-stage{ display:none; }
+  }
+
+  .frames-grid{
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    gap:16px;
+  }
+  .frames-grid.mode-wide{
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:22px;
+  }
+  .frames-grid.mode-cinema{
+    grid-template-columns:minmax(0, 1180px);
+    justify-content:center;
+    gap:34px;
+  }
+
+  @media(max-width:1180px){
+    .frames-grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  }
+  @media(max-width:680px){
+    .frames-grid, .frames-grid.mode-wide{ grid-template-columns:1fr; gap:14px; }
+  }
+
+  /* Individual film frame card */
+  .frame-card{
+    position:relative; display:block; overflow:hidden;
+    aspect-ratio:16 / 9;
+    border-radius:4px;
+    background:#0d0c14;
+    border:1px solid rgba(255, 255, 255, 0.08);
+    cursor:pointer;
+    transition:border-color .3s ease, box-shadow .35s ease, transform .35s cubic-bezier(.16,1,.3,1);
+  }
+  .frames-grid.mode-cinema .frame-card{
+    border-radius:6px;
+    border-color:rgba(255, 255, 255, 0.1);
+    box-shadow:0 24px 70px -30px rgba(0, 0, 0, 0.9);
+  }
+  .frame-card:hover{
+    border-color:rgba(155, 109, 255, 0.55);
+    box-shadow:0 18px 50px -24px rgba(155, 109, 255, 0.45);
+    transform:translateY(-2px);
+  }
+  .frame-card img{
+    width:100%; height:100%; object-fit:cover; display:block;
+    opacity:0;
+    transition:opacity .45s ease, transform .65s cubic-bezier(.16,1,.3,1);
+  }
+  .frame-card img.loaded{ opacity:1; }
+  .frame-card:hover img{ transform:scale(1.025); }
+
+  /* Subtle cinematic overlay on hover (and always visible as sleek bar in Cinema mode) */
+  .frame-meta{
+    position:absolute; inset:auto 0 0 0;
+    padding:28px 14px 11px;
+    background:linear-gradient(180deg, transparent 0%, rgba(5, 4, 10, 0.82) 100%);
+    display:flex; align-items:flex-end; justify-content:space-between; gap:10px;
+    opacity:0; transition:opacity .28s ease;
+    pointer-events:none;
+  }
+  .frame-card:hover .frame-meta,
+  .frame-card:focus-visible .frame-meta,
+  .frames-grid.mode-cinema .frame-meta{
+    opacity:1;
+  }
+  .frame-game{
+    font-size:12.5px; font-weight:500; color:#f2efff;
+    text-shadow:0 1px 6px rgba(0,0,0,.7);
+  }
+  .frame-caption{
+    font-size:11.5px; color:rgba(233, 228, 255, 0.72); margin-top:2px;
+  }
+  .frame-tag{
+    font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:.06em;
+    color:rgba(233, 228, 255, 0.65); white-space:nowrap;
+  }
+
+  /* Cinema Lightbox */
+  .cinema-lb{
+    position:fixed; inset:0; z-index:100;
+    background:rgba(4, 4, 7, 0.96);
+    backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:24px 20px 18px;
+    opacity:0; pointer-events:none;
+    transition:opacity .25s ease;
+  }
+  .cinema-lb.open{ opacity:1; pointer-events:auto; }
+
+  .lb-stage{
+    position:relative; flex:1; width:100%;
+    display:flex; align-items:center; justify-content:center;
+    min-height:0;
+  }
+  .lb-stage img{
+    max-width:92vw; max-height:82vh;
+    object-fit:contain; border-radius:4px;
+    border:1px solid rgba(255, 255, 255, 0.1);
+    box-shadow:0 30px 90px -20px rgba(0, 0, 0, 0.95);
+    user-select:none;
+    transition:opacity .2s ease;
+  }
+  .lb-nav{
+    position:fixed; top:50%; transform:translateY(-50%);
+    width:46px; height:46px; border-radius:50%;
+    background:rgba(255, 255, 255, 0.05);
+    border:1px solid rgba(255, 255, 255, 0.12);
+    color:var(--text); font-family:'JetBrains Mono',monospace; font-size:22px;
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; z-index:102;
+    transition:background .2s ease, border-color .2s ease, transform .2s ease;
+  }
+  .lb-nav:hover{
+    background:rgba(155, 109, 255, 0.22); border-color:rgba(155, 109, 255, 0.6);
+  }
+  .lb-prev{ left:20px; }
+  .lb-next{ right:20px; }
+
+  .lb-close{
+    position:fixed; top:18px; right:20px; z-index:102;
+    width:40px; height:40px; border-radius:50%;
+    background:rgba(255, 255, 255, 0.05);
+    border:1px solid rgba(255, 255, 255, 0.12);
+    color:var(--text); font-family:'JetBrains Mono',monospace; font-size:18px;
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+    transition:background .2s ease, border-color .2s ease;
+  }
+  .lb-close:hover{ background:rgba(255, 110, 199, 0.2); border-color:rgba(255, 110, 199, 0.6); }
+
+  .lb-bar{
+    width:min(92vw, 1280px);
+    margin-top:14px; padding-top:12px;
+    border-top:1px solid rgba(255, 255, 255, 0.08);
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;
+    font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--text-dim);
+  }
+  .lb-info{ display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
+  .lb-info strong{ color:var(--text); font-weight:500; }
+  .lb-actions{ display:flex; align-items:center; gap:10px; }
+  .lb-actions a, .lb-actions button{
+    font-family:'JetBrains Mono',monospace; font-size:11.5px;
+    color:var(--blue); text-decoration:none;
+    background:rgba(79, 195, 255, 0.08); border:1px solid rgba(79, 195, 255, 0.28);
+    padding:5px 11px; border-radius:6px; cursor:pointer;
+    transition:background .2s ease, border-color .2s ease;
+  }
+  .lb-actions a:hover, .lb-actions button:hover{
+    background:rgba(79, 195, 255, 0.18); border-color:var(--blue);
+  }
+
+  @media(max-width:720px){
+    .lb-nav{ width:38px; height:38px; font-size:18px; }
+    .lb-prev{ left:10px; }
+    .lb-next{ right:10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="ambient-glow"></div>
+<canvas id="field"></canvas>
+
+<header class="page-head">
+  <div class="head-left">
+    <h1 class="page-title">Gallery</h1>
+    <div class="head-sub">virtual photography · frames &amp; moments</div>
+  </div>
+  <nav class="main-nav">
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../tools.html">Tools</a></li>
+      <li><a href="../apps.html">Apps</a></li>
+      <li><a href="../mods.html">Mods</a></li>
+      <li><a href="./" class="active">Gallery</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="gallery-bar">
+  <div class="filter-group" id="filterGroup"></div>
+  <div class="view-group">
+    <button type="button" class="g-btn active" data-mode="reel" title="Continuous moving film strips">Reel</button>
+    <button type="button" class="g-btn" data-mode="grid" title="3-column grid">Grid</button>
+    <button type="button" class="g-btn" data-mode="wide" title="2-column wide frames">Wide</button>
+    <button type="button" class="g-btn" data-mode="cinema" title="Single-column cinema feed">Cinema</button>
+    <span class="g-divider" aria-hidden="true"></span>
+    <button type="button" class="g-btn" id="shuffleBtn" title="Shuffle order">Shuffle ↻</button>
+  </div>
+</div>
+
+<main class="gallery-wrap is-reel" id="galleryWrap">
+  <div class="reel-wrap" id="reelWrap"></div>
+  <div class="frames-grid" id="framesGrid" style="display:none;"></div>
+</main>
+
+<!-- Hover enlarged preview with blurred backdrop (pointer-events: none) -->
+<div class="hover-stage" id="hoverStage" aria-hidden="true">
+  <div class="hover-stage-frame">
+    <img id="hoverImg" src="" alt="">
+  </div>
+  <div class="hover-stage-meta" id="hoverMeta"></div>
+</div>
+
+<!-- Full-screen Cinema Lightbox -->
+<div class="cinema-lb" id="cinemaLb" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+  <button type="button" class="lb-close" id="lbClose" aria-label="Close (Esc)">✕</button>
+  <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Previous frame">‹</button>
+  <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next frame">›</button>
+  <div class="lb-stage" id="lbStage">
+    <img id="lbImg" src="" alt="">
+  </div>
+  <div class="lb-bar">
+    <div class="lb-info" id="lbInfo"></div>
+    <div class="lb-actions">
+      <button type="button" id="lbCopyLink">Copy Link</button>
+      <a id="lbRaw" href="#" target="_blank" rel="noopener">Open Full Res ↗</a>
+    </div>
+  </div>
+</div>
+
+<script src="gallery-data.js"></script>
+<script src="../assets/js/site.js"></script>
+<script>
+(function initGallery(){
+  const allShots = Array.isArray(window.GALLERY_SHOTS) ? window.GALLERY_SHOTS.slice() : [];
+  const wrap = document.getElementById('galleryWrap');
+  const reelWrap = document.getElementById('reelWrap');
+  const grid = document.getElementById('framesGrid');
+  const filterGroup = document.getElementById('filterGroup');
+  const shuffleBtn = document.getElementById('shuffleBtn');
+  const modeBtns = Array.from(document.querySelectorAll('[data-mode]'));
+
+  const hoverStage = document.getElementById('hoverStage');
+  const hoverImg = document.getElementById('hoverImg');
+  const hoverMeta = document.getElementById('hoverMeta');
+
+  const lb = document.getElementById('cinemaLb');
+  const lbImg = document.getElementById('lbImg');
+  const lbInfo = document.getElementById('lbInfo');
+  const lbRaw = document.getElementById('lbRaw');
+  const lbCopyLink = document.getElementById('lbCopyLink');
+
+  function formatMetaParts(shot){
+    const parts = [];
+    if(shot.game) parts.push({ text: shot.game, strong: true });
+    if(shot.location) parts.push({ text: shot.location });
+    if(shot.uploader) parts.push({ text: 'by ' + shot.uploader });
+    if(shot.res) parts.push({ text: shot.res.replace('x', '×') });
+    if(shot.date) parts.push({ text: shot.date });
+    return parts;
+  }
+
+  function renderMetaLine(container, shot, extraSuffix){
+    container.innerHTML = '';
+    const parts = formatMetaParts(shot);
+    parts.forEach((p, idx) => {
+      if(idx > 0){
+        const sep = document.createElement('span');
+        sep.style.opacity = '.4';
+        sep.textContent = '·';
+        container.appendChild(sep);
+      }
+      const el = document.createElement(p.strong ? 'strong' : 'span');
+      el.textContent = p.text;
+      container.appendChild(el);
+    });
+    if(shot.caption){
+      const cap = document.createElement('span');
+      cap.style.opacity = '.85';
+      cap.textContent = '— ' + shot.caption;
+      container.appendChild(cap);
+    }
+    if(extraSuffix){
+      const sep = document.createElement('span');
+      sep.style.opacity = '.4';
+      sep.textContent = '·';
+      container.appendChild(sep);
+      const ex = document.createElement('span');
+      ex.style.opacity = '.65';
+      ex.textContent = extraSuffix;
+      container.appendChild(ex);
+    }
+  }
+
+  const HOVER_DELAY_MS = 1500;
+  let activeGame = 'All';
+  let activeMode = 'reel';
+  let currentList = allShots.slice();
+  let lbIndex = -1;
+  let hoverOpenTimer = null;
+  let activeHoverCard = null;
+
+  // Smooth requestAnimationFrame reel engine (works regardless of OS reduced-motion setting, with gentle brake/resume)
+  let reelRows = [];
+  let reelPaused = false;
+  let speedFactor = 1;
+  let lastTs = 0;
+
+  function tickReel(ts){
+    if(!lastTs) lastTs = ts;
+    const dt = Math.min((ts - lastTs) / 1000, 0.05);
+    lastTs = ts;
+
+    if(activeMode === 'reel' && !document.hidden && reelRows.length){
+      const targetSpeed = (reelPaused || lb.classList.contains('open')) ? 0 : 1;
+      speedFactor += (targetSpeed - speedFactor) * Math.min(1, dt * 8);
+      if(Math.abs(speedFactor) < 0.002 && targetSpeed === 0) speedFactor = 0;
+
+      if(speedFactor > 0){
+        for(const r of reelRows){
+          const half = r.track.scrollWidth / 2;
+          if(half <= 0) continue;
+          if(!r.inited){
+            r.x = r.dir > 0 ? -half : 0;
+            r.inited = true;
+          }
+          r.x += r.dir * r.speed * speedFactor * dt;
+          if(r.dir < 0 && r.x <= -half) r.x += half;
+          if(r.dir > 0 && r.x >= 0) r.x -= half;
+          r.track.style.transform = `translate3d(${r.x.toFixed(2)}px, 0, 0)`;
+        }
+      }
+    }
+    requestAnimationFrame(tickReel);
+  }
+  requestAnimationFrame(tickReel);
+
+  function startHoverCharge(card, shot, idx){
+    if(lb.classList.contains('open')) return;
+    cancelHoverPreview();
+    reelPaused = true;
+    activeHoverCard = card;
+    // Trigger 1.5s bottom progress bar
+    void card.offsetWidth;
+    card.classList.add('is-charging');
+
+    hoverOpenTimer = setTimeout(() => {
+      if(activeHoverCard !== card || lb.classList.contains('open')) return;
+      card.classList.remove('is-charging');
+      hoverImg.src = shot.src;
+      hoverImg.alt = shot.caption ? `${shot.game} — ${shot.caption}` : `${shot.game} screenshot`;
+      const parts = formatMetaParts(shot).map(p => p.text);
+      if(shot.caption) parts.push(shot.caption);
+      hoverMeta.textContent = parts.join('  ·  ');
+      hoverStage.classList.add('open');
+    }, HOVER_DELAY_MS);
+  }
+
+  function cancelHoverPreview(){
+    clearTimeout(hoverOpenTimer);
+    hoverOpenTimer = null;
+    if(activeHoverCard){
+      activeHoverCard.classList.remove('is-charging');
+      activeHoverCard = null;
+    }
+    hoverStage.classList.remove('open');
+    reelPaused = false;
+  }
+
+  // Build game filter buttons dynamically from manifest
+  function buildFilters(){
+    const counts = new Map();
+    allShots.forEach(s => counts.set(s.game, (counts.get(s.game) || 0) + 1));
+
+    const games = ['All', ...Array.from(counts.keys())];
+    filterGroup.innerHTML = '';
+    games.forEach(g => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'g-btn' + (g === activeGame ? ' active' : '');
+      const count = g === 'All' ? allShots.length : counts.get(g);
+      btn.innerHTML = `${g}<span class="cnt">${count}</span>`;
+      btn.addEventListener('click', () => {
+        activeGame = g;
+        currentList = g === 'All' ? allShots.slice() : allShots.filter(s => s.game === g);
+        buildFilters();
+        renderCurrent();
+      });
+      filterGroup.appendChild(btn);
+    });
+  }
+
+  function renderReel(){
+    reelWrap.innerHTML = '';
+    reelRows = [];
+    if(!currentList.length) return;
+
+    const ROW_COUNT = 3;
+    const SPEEDS = [44, 36, 48]; // px/sec per row
+    const buckets = Array.from({ length: ROW_COUNT }, () => []);
+    currentList.forEach((shot, idx) => {
+      buckets[idx % ROW_COUNT].push({ shot, idx });
+    });
+
+    buckets.forEach((items, r) => {
+      if(!items.length) return;
+      // Ensure enough cards per row so seamless loop never shows a gap on ultrawide monitors
+      const filled = items.slice();
+      while(filled.length < 6) filled.push(...items);
+
+      const row = document.createElement('div');
+      row.className = 'reel-row';
+
+      const track = document.createElement('div');
+      track.className = 'reel-track';
+
+      // Duplicate track once (A + A) for seamless half-width infinite loop
+      const doubled = [...filled, ...filled];
+      doubled.forEach(({ shot, idx }) => {
+        const card = document.createElement('div');
+        card.className = 'reel-card';
+        card.tabIndex = 0;
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', `${shot.game} — Frame ${idx + 1}`);
+
+        const img = document.createElement('img');
+        img.src = shot.src;
+        img.alt = shot.caption ? `${shot.game} — ${shot.caption}` : `${shot.game} screenshot`;
+        img.decoding = 'async';
+        img.addEventListener('load', () => img.classList.add('loaded'));
+        if(img.complete) img.classList.add('loaded');
+
+        card.appendChild(img);
+        card.addEventListener('mouseenter', () => startHoverCharge(card, shot, idx));
+        card.addEventListener('mouseleave', () => cancelHoverPreview());
+        card.addEventListener('click', () => {
+          cancelHoverPreview();
+          openLightbox(idx);
+        });
+        card.addEventListener('keydown', e => {
+          if(e.key === 'Enter' || e.key === ' '){
+            e.preventDefault();
+            cancelHoverPreview();
+            openLightbox(idx);
+          }
+        });
+
+        track.appendChild(card);
+      });
+
+      row.appendChild(track);
+      reelWrap.appendChild(row);
+      reelRows.push({
+        track,
+        dir: r % 2 === 1 ? 1 : -1, // row 0 left, row 1 right, row 2 left
+        speed: SPEEDS[r % SPEEDS.length],
+        x: 0,
+        inited: false
+      });
+    });
+  }
+
+  function renderGrid(){
+    grid.innerHTML = '';
+    currentList.forEach((shot, i) => {
+      const card = document.createElement('div');
+      card.className = 'frame-card';
+      card.tabIndex = 0;
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-label', `${shot.game} — Frame ${i + 1}`);
+
+      const img = document.createElement('img');
+      img.src = shot.src;
+      img.alt = shot.caption ? `${shot.game} — ${shot.caption}` : `${shot.game} screenshot`;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.addEventListener('load', () => img.classList.add('loaded'));
+      if(img.complete) img.classList.add('loaded');
+
+      const meta = document.createElement('div');
+      meta.className = 'frame-meta';
+      const rightParts = [];
+      if(shot.uploader) rightParts.push('by ' + shot.uploader);
+      if(shot.date) rightParts.push(shot.date);
+      meta.innerHTML = `
+        <div>
+          <div class="frame-game">${shot.game}${shot.location ? ' · <span style="opacity:.75;font-weight:400;">' + shot.location + '</span>' : ''}</div>
+          ${shot.caption ? `<div class="frame-caption">${shot.caption}</div>` : ''}
+        </div>
+        <div class="frame-tag">${rightParts.join(' · ')}</div>
+      `;
+
+      card.appendChild(img);
+      card.appendChild(meta);
+      card.addEventListener('click', () => openLightbox(i));
+      card.addEventListener('keydown', e => {
+        if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openLightbox(i); }
+      });
+      grid.appendChild(card);
+    });
+  }
+
+  function renderCurrent(){
+    cancelHoverPreview();
+    if(activeMode === 'reel'){
+      wrap.classList.add('is-reel');
+      reelWrap.style.display = 'flex';
+      grid.style.display = 'none';
+      renderReel();
+    } else {
+      wrap.classList.remove('is-reel');
+      reelWrap.style.display = 'none';
+      grid.style.display = 'grid';
+      grid.classList.remove('mode-wide', 'mode-cinema');
+      if(activeMode === 'wide') grid.classList.add('mode-wide');
+      if(activeMode === 'cinema') grid.classList.add('mode-cinema');
+      renderGrid();
+    }
+  }
+
+  // View mode switcher (Reel / Grid / Wide / Cinema)
+  modeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeMode = btn.getAttribute('data-mode');
+      modeBtns.forEach(b => b.classList.toggle('active', b === btn));
+      renderCurrent();
+    });
+  });
+
+  // Shuffle button
+  shuffleBtn.addEventListener('click', () => {
+    for(let i = currentList.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      [currentList[i], currentList[j]] = [currentList[j], currentList[i]];
+    }
+    renderCurrent();
+  });
+
+  // Lightbox logic
+  function showLightboxFrame(index){
+    if(!currentList.length) return;
+    lbIndex = (index + currentList.length) % currentList.length;
+    const shot = currentList[lbIndex];
+
+    lbImg.style.opacity = '0.35';
+    lbImg.src = shot.src;
+    lbImg.alt = shot.caption ? `${shot.game} — ${shot.caption}` : `${shot.game} screenshot`;
+    lbImg.onload = () => { lbImg.style.opacity = '1'; };
+
+    const counterText = `${String(lbIndex + 1).padStart(2, '0')} / ${String(currentList.length).padStart(2, '0')}`;
+    renderMetaLine(lbInfo, shot, counterText);
+    lbRaw.href = shot.src;
+
+    if(shot.id){
+      history.replaceState(null, '', '#' + shot.id);
+    }
+
+    // Preload adjacent frames for instant arrow navigation
+    const nextShot = currentList[(lbIndex + 1) % currentList.length];
+    const prevShot = currentList[(lbIndex - 1 + currentList.length) % currentList.length];
+    if(nextShot) new Image().src = nextShot.src;
+    if(prevShot) new Image().src = prevShot.src;
+  }
+
+  function openLightbox(index){
+    cancelHoverPreview();
+    showLightboxFrame(index);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox(){
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbIndex = -1;
+    if(location.hash) history.replaceState(null, '', location.pathname);
+  }
+
+  document.getElementById('lbClose').addEventListener('click', closeLightbox);
+  document.getElementById('lbPrev').addEventListener('click', () => showLightboxFrame(lbIndex - 1));
+  document.getElementById('lbNext').addEventListener('click', () => showLightboxFrame(lbIndex + 1));
+
+  lb.addEventListener('click', e => {
+    if(e.target === lb || e.target === document.getElementById('lbStage')) closeLightbox();
+  });
+
+  lbCopyLink.addEventListener('click', () => {
+    navigator.clipboard?.writeText(window.location.href).then(() => {
+      lbCopyLink.textContent = 'Copied ✓';
+      setTimeout(() => { lbCopyLink.textContent = 'Copy Link'; }, 1400);
+    });
+  });
+
+  document.addEventListener('keydown', e => {
+    if(!lb.classList.contains('open')) return;
+    if(e.key === 'Escape') closeLightbox();
+    else if(e.key === 'ArrowRight') showLightboxFrame(lbIndex + 1);
+    else if(e.key === 'ArrowLeft') showLightboxFrame(lbIndex - 1);
+  });
+
+  // Touch swipe for mobile lightbox
+  let touchX = 0;
+  lb.addEventListener('touchstart', e => { touchX = e.changedTouches[0].clientX; }, { passive:true });
+  lb.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchX;
+    if(Math.abs(dx) > 45){
+      if(dx < 0) showLightboxFrame(lbIndex + 1);
+      else showLightboxFrame(lbIndex - 1);
+    }
+  }, { passive:true });
+
+  buildFilters();
+  renderCurrent();
+
+  // Deep-link support: open matching shot if URL has #id
+  if(location.hash){
+    const targetId = location.hash.slice(1);
+    const found = currentList.findIndex(s => s.id === targetId);
+    if(found !== -1) openLightbox(found);
+  }
+})();
+</script>
+</body>
+</html>
