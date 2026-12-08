@@ -132,11 +132,11 @@
   .gallery-wrap{
     position:relative; z-index:2;
     max-width:1600px; margin:0 auto;
-    padding:26px 4vw 10vh;
+    padding:26px 4vw 6vh;
   }
   .gallery-wrap.is-reel{
     max-width:100%;
-    padding:24px 0 10vh;
+    padding:24px 0 6vh;
   }
 
   /* ---- REEL MODE (Default): alternating horizontal film strips ---- */
@@ -376,6 +376,32 @@
     .lb-prev{ left:10px; }
     .lb-next{ right:10px; }
   }
+
+  /* Quiet editorial / SEO section below the gallery */
+  .gallery-about{
+    position:relative; z-index:2;
+    max-width:1180px; margin:2vh auto 8vh;
+    padding:36px 4vw 0;
+    border-top:1px solid rgba(255, 255, 255, 0.06);
+    display:grid; grid-template-columns:1.35fr 1fr; gap:36px;
+  }
+  .gallery-about h2{
+    font-size:15px; font-weight:600; color:var(--text);
+    letter-spacing:.02em; margin-bottom:10px;
+  }
+  .gallery-about p{
+    font-size:13px; line-height:1.75; color:var(--text-dim); margin-bottom:10px;
+  }
+  .gallery-about p:last-child{ margin-bottom:0; }
+  .gallery-about a{ color:var(--blue); text-decoration:none; }
+  .gallery-about a:hover{ text-decoration:underline; }
+  .gallery-about .about-meta{
+    font-family:'JetBrains Mono',monospace; font-size:11.5px; line-height:1.75;
+    color:var(--text-dim); opacity:.85;
+  }
+  @media(max-width:820px){
+    .gallery-about{ grid-template-columns:1fr; gap:24px; }
+  }
 </style>
 </head>
 <body>
@@ -416,6 +442,19 @@
   <div class="reel-wrap" id="reelWrap"></div>
   <div class="frames-grid" id="framesGrid" style="display:none;"></div>
 </main>
+
+<section class="gallery-about" aria-labelledby="aboutGalleryTitle">
+  <div>
+    <h2 id="aboutGalleryTitle">What is this gallery about?</h2>
+    <p>This is a personal virtual photography archive - a quiet place to collect and display my favorite in-game cinematic frames (via in-game photo mode, when available) and screenshots. Over the years I've taken thousands of captures across many games ranging from gacha worlds like <strong>Arknights: Endfield</strong> and <strong>Zenless Zone Zero</strong> to atmospheric single-player games like <strong>Death Stranding</strong>, <strong>Cyberpunk 2077</strong>, <strong>Horizon Zero Dawn</strong>, <strong>No Man's Sky</strong>, <strong>Sekiro</strong>, <strong>Hydrophobia</strong> and so many others.</p>
+    <p>Some shots are carefully framed photo-mode scenes; others are spontaneous moments that simply looked too good not to keep. Every frame is tagged with the game, in-game location (if I remember), uploader, resolution, capture date and personal notes (if I want to add any).</p>
+  </div>
+  <div>
+    <h2>How to browse:</h2>
+    <p class="about-meta">In <strong>Reel</strong> mode, hover over any frame for 1.5 seconds to enlarge it against a softly blurred backdrop, or click any shot to open the full-screen viewer with arrow-key navigation and shareable direct links. Switch to <strong>Grid</strong>, <strong>Wide</strong>, or <strong>Cinema</strong> mode anytime using the bar above.</p>
+    <p style="margin-top:10px;">All screenshots are non-commercial fan captures; game worlds and characters belong to their respective creators. Want to share a frame or say hi? Reach out via <a href="../index.html#contact">Contact</a> or browse more <a href="../apps.html">apps</a> and <a href="../tools.html">tools</a> on rwyn.app.</p>
+  </div>
+</section>
 
 <!-- Hover enlarged preview with blurred backdrop (pointer-events: none) -->
 <div class="hover-stage" id="hoverStage" aria-hidden="true">
