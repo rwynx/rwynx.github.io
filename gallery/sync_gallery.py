@@ -24,6 +24,7 @@ usage examples:
 
 import argparse
 import datetime
+import hashlib
 import html
 import json
 import os
@@ -400,6 +401,22 @@ def main():
         "window.GALLERY_SHOTS = " + json.dumps(ordered_kept, indent=2, ensure_ascii=False) + ";\n"
     )
     DATA_FILE.write_text(js, encoding="utf-8")
+
+    # Auto cache-bust gallery-data.js reference in gallery/index.html so Cloudflare CDN never serves stale data
+    data_hash = hashlib.md5(js.encode("utf-8")).hexdigest()[:8]
+    index_html = ROOT / "gallery" / "index.html"
+    if index_html.exists():
+        idx_text = index_html.read_text(encoding="utf-8")
+        new_idx = re.sub(
+            r'src="gallery-data\.js(?:\?v=[^"]*)?"',
+            f'src="gallery-data.js?v={data_hash}"',
+            idx_text,
+            count=1,
+        )
+        if new_idx != idx_text:
+            index_html.write_text(new_idx, encoding="utf-8")
+            print(f"[cache-bust] gallery/index.html -> gallery-data.js?v={data_hash}")
+
     share_count = generate_share_pages(ordered_kept)
     print(f"Done. Total shots: {len(ordered_kept)} (added {added}, fixed {fixed}, watermarked {watermarked_now}, share pages: {share_count}).")
 
