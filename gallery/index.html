@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gallery — Virtual Photography &amp; Game Screenshots by Rwyn</title>
+<title>Gallery — Virtual Photography &amp; Screenshots by Rwyn</title>
 <meta name="description" content="Curated virtual photography and in-game screenshots by Rwyn — cinematic frames from Arknights: Endfield, Zenless Zone Zero, Death Stranding, Devil May Cry 5 and more.">
 <meta name="keywords" content="virtual photography, game screenshots, rwyn gallery, arknights endfield screenshots, zenless zone zero screenshots, death stranding screenshots, dmc 5 screenshots, gaming photography">
 <meta name="author" content="Rwyn">
@@ -16,17 +16,17 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rwyn.app/gallery/">
 <meta property="og:site_name" content="Rwyn's Stuff">
-<meta property="og:title" content="Gallery — Virtual Photography &amp; Game Screenshots by Rwyn">
+<meta property="og:title" content="Gallery — Virtual Photography &amp; Screenshots by Rwyn">
 <meta property="og:description" content="Curated virtual photography and in-game screenshots by Rwyn — cinematic frames and moments from games.">
-<meta property="og:image" content="https://rwyn.app/assets/img/gallery_img/ArknightsEndfield-26.jpg">
+<meta property="og:image" content="https://rwyn.app/assets/img/gallery_img/Arknights%20Endfield/ArknightsEndfield-26.jpg">
 <meta property="og:locale" content="en_US">
 
 <!-- Twitter Cards -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://rwyn.app/gallery/">
-<meta name="twitter:title" content="Gallery — Virtual Photography &amp; Game Screenshots by Rwyn">
+<meta name="twitter:title" content="Gallery — Virtual Photography &amp; Screenshots by Rwyn">
 <meta name="twitter:description" content="Curated virtual photography and in-game screenshots by Rwyn — cinematic frames and moments from games.">
-<meta name="twitter:image" content="https://rwyn.app/assets/img/gallery_img/ArknightsEndfield-26.jpg">
+<meta name="twitter:image" content="https://rwyn.app/assets/img/gallery_img/Arknights%20Endfield/ArknightsEndfield-26.jpg">
 
 <!-- Structured Data (Schema.org JSON-LD) -->
 <script type="application/ld+json">
@@ -73,12 +73,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link href="../assets/css/site.css" rel="stylesheet">
 <style>
-  /* Restore normal system cursor on Gallery page only */
+  /* restore normal system cursor on gallery paeg */
   *, *::before, *::after{ cursor:auto; }
   a, button, .reel-card, .frame-card{ cursor:pointer; }
   .cursor-glow{ display:none !important; }
 
-  /* Deep obsidian cinema canvas so screenshots pop with maximum color & contrast */
+  /* maximum color & contrast - hope this works */
   html, body{ background:#06050a; }
   canvas#field{ opacity:.18; }
   .ambient-glow{
@@ -101,7 +101,7 @@
   }
   header.page-head nav.main-nav ul{ gap:26px; }
 
-  /* Controls bar: game filters + view mode + shuffle */
+  /* ctonrol bars */
   .gallery-bar{
     position:relative; z-index:2;
     max-width:1600px; margin:0 auto;
@@ -128,7 +128,58 @@
   .g-btn .cnt{ opacity:.55; margin-left:4px; }
   .g-divider{ width:1px; height:18px; background:rgba(255,255,255,.1); margin:0 2px; }
 
-  /* Film-frame gallery container */
+  /* Minimalist horizontal waveform / signal loading strip */
+  .load-strip{
+    position:relative; z-index:3;
+    max-width:1600px; margin:0 auto;
+    padding:0 4vw;
+    height:0; overflow:hidden; opacity:0;
+    transition:height .28s cubic-bezier(.16,1,.3,1), opacity .25s ease;
+  }
+  .load-strip.is-visible{
+    height:34px; opacity:1;
+  }
+  .load-strip-inner{
+    height:34px; display:flex; flex-direction:column; justify-content:center; gap:5px;
+  }
+  .load-strip-row{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.05em;
+    color:var(--text-dim);
+  }
+  .load-wave-wrap{
+    display:flex; align-items:center; gap:9px;
+  }
+  .load-wave{
+    display:inline-flex; align-items:center; gap:2.5px; height:12px;
+  }
+  .load-wave span{
+    display:block; width:2px; height:100%; border-radius:2px;
+    background:linear-gradient(180deg, var(--blue), var(--purple));
+    transform-origin:center;
+    animation:wavePulse .9s ease-in-out infinite;
+  }
+  .load-wave span:nth-child(1){ animation-delay:0s; }
+  .load-wave span:nth-child(2){ animation-delay:.12s; }
+  .load-wave span:nth-child(3){ animation-delay:.24s; }
+  .load-wave span:nth-child(4){ animation-delay:.36s; }
+  .load-wave span:nth-child(5){ animation-delay:.48s; }
+  @keyframes wavePulse{
+    0%,100%{ transform:scaleY(.28); opacity:.45; }
+    50%{ transform:scaleY(1); opacity:1; }
+  }
+  .load-track{
+    position:relative; width:100%; height:2px; border-radius:2px;
+    background:rgba(255, 255, 255, 0.06); overflow:hidden;
+  }
+  .load-fill{
+    height:100%; width:0%; border-radius:2px;
+    background:linear-gradient(90deg, var(--purple), var(--blue), #c3a6ff);
+    box-shadow:0 0 12px rgba(79, 195, 255, 0.65);
+    transition:width .22s cubic-bezier(.16,1,.3,1);
+  }
+
+  /* film-frame gallery container */
   .gallery-wrap{
     position:relative; z-index:2;
     max-width:1600px; margin:0 auto;
@@ -139,7 +190,7 @@
     padding:24px 0 6vh;
   }
 
-  /* ---- REEL MODE (Default): alternating horizontal film strips ---- */
+  /* ---- REEL MODE: alternating horizontal film strips ---- */
   .reel-wrap{
     display:flex; flex-direction:column; gap:16px;
     overflow:hidden;
@@ -154,15 +205,26 @@
     will-change:transform;
   }
 
+  @keyframes cardShimmer{
+    0%{ background-position:200% 0; }
+    100%{ background-position:-200% 0; }
+  }
+
   .reel-card{
     position:relative; flex:0 0 auto;
     width:clamp(240px, 23vw, 370px);
     aspect-ratio:16 / 9;
     border-radius:5px; overflow:hidden;
-    background:#0d0c14;
-    border:1px solid rgba(255, 255, 255, 0.08);
+    background:linear-gradient(110deg, #0b0a12 25%, #151224 50%, #0b0a12 75%);
+    background-size:220% 100%;
+    animation:cardShimmer 2.1s ease-in-out infinite;
+    border:1px solid rgba(255, 255, 255, 0.07);
     cursor:pointer;
-    transition:border-color .25s ease, box-shadow .25s ease, opacity .25s ease;
+    transition:border-color .25s ease, box-shadow .25s ease;
+  }
+  .reel-card.is-popped{
+    animation:none;
+    background:#0d0c14;
   }
   .reel-card::after{
     content:''; position:absolute; left:0; bottom:0; height:2px; width:100%;
@@ -177,16 +239,17 @@
   }
   .reel-card img{
     width:100%; height:100%; object-fit:cover; display:block;
-    opacity:0; transition:opacity .4s ease, transform .45s cubic-bezier(.16,1,.3,1);
+    opacity:0; transform:scale(.9);
+    transition:opacity .42s cubic-bezier(.16,1,.3,1), transform .5s cubic-bezier(.22,1.25,.36,1);
   }
-  .reel-card img.loaded{ opacity:1; }
+  .reel-card.is-popped img{ opacity:1; transform:scale(1); }
   .reel-card:hover{
     border-color:rgba(155, 109, 255, 0.7);
     box-shadow:0 0 28px -8px rgba(155, 109, 255, 0.6);
   }
-  .reel-card:hover img{ transform:scale(1.03); }
+  .reel-card.is-popped:hover img{ transform:scale(1.035); transition:transform .38s cubic-bezier(.16,1,.3,1); }
 
-  /* Floating hover zoom preview + blurred backdrop (pointer-events: none => zero flicker!) */
+  /* floating hover zoom preview + blurred backdrop */
   .hover-stage{
     position:fixed; inset:0; z-index:60;
     display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
@@ -243,15 +306,21 @@
     .frames-grid, .frames-grid.mode-wide{ grid-template-columns:1fr; gap:14px; }
   }
 
-  /* Individual film frame card */
+  /* individual film frame card - this sucks, but ill keep it */
   .frame-card{
     position:relative; display:block; overflow:hidden;
     aspect-ratio:16 / 9;
     border-radius:4px;
-    background:#0d0c14;
+    background:linear-gradient(110deg, #0b0a12 25%, #151224 50%, #0b0a12 75%);
+    background-size:220% 100%;
+    animation:cardShimmer 2.1s ease-in-out infinite;
     border:1px solid rgba(255, 255, 255, 0.08);
     cursor:pointer;
     transition:border-color .3s ease, box-shadow .35s ease, transform .35s cubic-bezier(.16,1,.3,1);
+  }
+  .frame-card.is-popped{
+    animation:none;
+    background:#0d0c14;
   }
   .frames-grid.mode-cinema .frame-card{
     border-radius:6px;
@@ -265,13 +334,14 @@
   }
   .frame-card img{
     width:100%; height:100%; object-fit:cover; display:block;
-    opacity:0;
-    transition:opacity .45s ease, transform .65s cubic-bezier(.16,1,.3,1);
+    opacity:0; transform:scale(.92);
+    transition:opacity .42s cubic-bezier(.16,1,.3,1), transform .5s cubic-bezier(.22,1.25,.36,1);
   }
-  .frame-card img.loaded{ opacity:1; }
-  .frame-card:hover img{ transform:scale(1.025); }
+  .frame-card.is-popped img{ opacity:1; transform:scale(1); }
+  .frame-card.is-popped:hover img{ transform:scale(1.025); transition:transform .5s cubic-bezier(.16,1,.3,1); }
+  .grid-sentinel{ height:1px; width:100%; }
 
-  /* Subtle cinematic overlay on hover (and always visible as sleek bar in Cinema mode) */
+  /* subtle cinematic overlay on hover (always visible as sleek bar in cinema mode) */
   .frame-meta{
     position:absolute; inset:auto 0 0 0;
     padding:28px 14px 11px;
@@ -297,7 +367,6 @@
     color:rgba(233, 228, 255, 0.65); white-space:nowrap;
   }
 
-  /* Cinema Lightbox */
   .cinema-lb{
     position:fixed; inset:0; z-index:100;
     background:rgba(4, 4, 7, 0.96);
@@ -377,7 +446,7 @@
     .lb-next{ right:10px; }
   }
 
-  /* Quiet editorial / SEO section below the gallery */
+  /* about/editorial sec - for seo stuff */
   .gallery-about{
     position:relative; z-index:2;
     max-width:1180px; margin:2vh auto 8vh;
@@ -438,9 +507,23 @@
   </div>
 </div>
 
+<div class="load-strip" id="loadStrip" aria-live="polite">
+  <div class="load-strip-inner">
+    <div class="load-strip-row">
+      <span class="load-wave-wrap">
+        <span class="load-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+        <span id="loadLabel">loading showcase</span>
+      </span>
+      <span id="loadCount">0%</span>
+    </div>
+    <div class="load-track"><div class="load-fill" id="loadFill"></div></div>
+  </div>
+</div>
+
 <main class="gallery-wrap is-reel" id="galleryWrap">
   <div class="reel-wrap" id="reelWrap"></div>
   <div class="frames-grid" id="framesGrid" style="display:none;"></div>
+  <div class="grid-sentinel" id="gridSentinel"></div>
 </main>
 
 <section class="gallery-about" aria-labelledby="aboutGalleryTitle">
@@ -456,7 +539,7 @@
   </div>
 </section>
 
-<!-- Hover enlarged preview with blurred backdrop (pointer-events: none) -->
+<!-- hover enlarged preview -->
 <div class="hover-stage" id="hoverStage" aria-hidden="true">
   <div class="hover-stage-frame">
     <img id="hoverImg" src="" alt="">
@@ -464,7 +547,7 @@
   <div class="hover-stage-meta" id="hoverMeta"></div>
 </div>
 
-<!-- Full-screen Cinema Lightbox -->
+<!-- fullscreen cinema viewer -->
 <div class="cinema-lb" id="cinemaLb" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
   <button type="button" class="lb-close" id="lbClose" aria-label="Close (Esc)">✕</button>
   <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Previous frame">‹</button>
@@ -475,7 +558,7 @@
   <div class="lb-bar">
     <div class="lb-info" id="lbInfo"></div>
     <div class="lb-actions">
-      <button type="button" id="lbCopyLink">Copy Link</button>
+      <button type="button" id="lbCopyLink">Share Link</button>
       <a id="lbRaw" href="#" target="_blank" rel="noopener">Open Full Res ↗</a>
     </div>
   </div>
@@ -486,12 +569,59 @@
 <script>
 (function initGallery(){
   const allShots = Array.isArray(window.GALLERY_SHOTS) ? window.GALLERY_SHOTS.slice() : [];
+  const shotsById = new Map(allShots.map(s => [s.id, s]));
+
+  // Curated 46-shot showcase for fast, balanced default "All" Reel view
+  const CURATED_GROUPS = [
+    ['ArknightsEndfield-30','ArknightsEndfield-15','ArknightsEndfield-16','ArknightsEndfield-26','ArknightsEndfield-12','ArknightsEndfield-19'],
+    ['ZenlessZoneZero-01','ZenlessZoneZero-03','ZenlessZoneZero-08','ZenlessZoneZero-11','ZenlessZoneZero-17'],
+    ['Cyberpunk2077-31','Cyberpunk2077-49','Cyberpunk2077-50','Cyberpunk2077-62'],
+    ['DeathStranding-01','DeathStranding-06','DeathStranding-07'],
+    ['DevilMayCry5-24','DevilMayCry5-41','DevilMayCry5-29','DevilMayCry5-11'],
+    ['DOOMEternal-02','DOOMEternal-06','DOOMEternal-07','DOOMEternal-15'],
+    ['SekiroShadowsDieTwice-06','SekiroShadowsDieTwice-07','SekiroShadowsDieTwice-08','SekiroShadowsDieTwice-17','SekiroShadowsDieTwice-30'],
+    ['JediFallenOrder-03','JediFallenOrder-11'],
+    ['TurboOverkill-02','TurboOverkill-06'],
+    ['Titanfall2-21','Titanfall2-22','Titanfall2-25'],
+    ['HorizonZeroDawn-01','HorizonZeroDawn-07','HorizonZeroDawn-15','HorizonZeroDawn-22','HorizonZeroDawn-38'],
+    ['DetroitBecomeHuman-18','DetroitBecomeHuman-24','DetroitBecomeHuman-38']
+  ];
+
+  function buildCuratedShowcase(){
+    // Interleave games round-robin so every reel row has a balanced mix of games
+    const out = [];
+    const maxLen = Math.max(...CURATED_GROUPS.map(g => g.length));
+    for(let i = 0; i < maxLen; i++){
+      for(const group of CURATED_GROUPS){
+        if(i < group.length && shotsById.has(group[i])){
+          out.push(shotsById.get(group[i]));
+        }
+      }
+    }
+    return out.length ? out : allShots.slice(0, 46);
+  }
+
+  function pickRandomSample(pool, count){
+    const copy = pool.slice();
+    for(let i = copy.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy.slice(0, count);
+  }
+
   const wrap = document.getElementById('galleryWrap');
   const reelWrap = document.getElementById('reelWrap');
   const grid = document.getElementById('framesGrid');
+  const gridSentinel = document.getElementById('gridSentinel');
   const filterGroup = document.getElementById('filterGroup');
   const shuffleBtn = document.getElementById('shuffleBtn');
   const modeBtns = Array.from(document.querySelectorAll('[data-mode]'));
+
+  const loadStrip = document.getElementById('loadStrip');
+  const loadLabel = document.getElementById('loadLabel');
+  const loadCount = document.getElementById('loadCount');
+  const loadFill = document.getElementById('loadFill');
 
   const hoverStage = document.getElementById('hoverStage');
   const hoverImg = document.getElementById('hoverImg');
@@ -546,14 +676,76 @@
   }
 
   const HOVER_DELAY_MS = 1500;
+  const GRID_BATCH = 36;
   let activeGame = 'All';
   let activeMode = 'reel';
-  let currentList = allShots.slice();
+  const curatedShowcase = buildCuratedShowcase();
+  let currentList = curatedShowcase.slice();
+  let lbList = currentList;
   let lbIndex = -1;
   let hoverOpenTimer = null;
   let activeHoverCard = null;
 
-  // Smooth requestAnimationFrame reel engine (works regardless of OS reduced-motion setting, with gentle brake/resume)
+  // Waveform progress bar controller
+  let renderGen = 0;
+  let hideBarTimer = null;
+  let safetyBarTimer = null;
+
+  function beginLoadProgress(label, targetCount){
+    renderGen++;
+    const gen = renderGen;
+    clearTimeout(hideBarTimer);
+    clearTimeout(safetyBarTimer);
+    let done = 0;
+    const total = Math.max(1, targetCount);
+
+    loadLabel.textContent = label;
+    loadCount.textContent = `0 / ${total}`;
+    loadFill.style.width = '6%';
+    loadStrip.classList.add('is-visible');
+
+    function finish(){
+      if(gen !== renderGen) return;
+      loadFill.style.width = '100%';
+      loadCount.textContent = `${total} / ${total}`;
+      clearTimeout(safetyBarTimer);
+      hideBarTimer = setTimeout(() => {
+        if(gen === renderGen) loadStrip.classList.remove('is-visible');
+      }, 360);
+    }
+
+    safetyBarTimer = setTimeout(finish, 6000);
+
+    return {
+      gen,
+      tick(){
+        if(gen !== renderGen) return;
+        done = Math.min(total, done + 1);
+        const pct = Math.round((done / total) * 100);
+        loadFill.style.width = Math.max(8, pct) + '%';
+        loadCount.textContent = `${done} / ${total}`;
+        if(done >= total) finish();
+      }
+    };
+  }
+
+  // Individual "pop · pop · pop" staggered card reveal
+  function bindPopReveal(card, img, gen, onLoaded, maxDelayMs){
+    let fired = false;
+    const delay = Math.floor(30 + Math.random() * (maxDelayMs || 560));
+    function trigger(){
+      if(fired) return;
+      fired = true;
+      if(onLoaded) onLoaded();
+      setTimeout(() => {
+        if(gen === renderGen) card.classList.add('is-popped');
+      }, delay);
+    }
+    img.addEventListener('load', trigger, { once: true });
+    img.addEventListener('error', trigger, { once: true });
+    if(img.complete && img.naturalWidth > 0) trigger();
+  }
+
   let reelRows = [];
   let reelPaused = false;
   let speedFactor = 1;
@@ -593,7 +785,7 @@
     cancelHoverPreview();
     reelPaused = true;
     activeHoverCard = card;
-    // Trigger 1.5s bottom progress bar
+    // 1.5s bottom progress bar for adhd people
     void card.offsetWidth;
     card.classList.add('is-charging');
 
@@ -620,7 +812,17 @@
     reelPaused = false;
   }
 
-  // Build game filter buttons dynamically from manifest
+  function getListForSelection(shuffled){
+    if(activeGame === 'All'){
+      if(activeMode === 'reel'){
+        return shuffled ? pickRandomSample(allShots, 46) : curatedShowcase.slice();
+      }
+      return shuffled ? pickRandomSample(allShots, allShots.length) : allShots.slice();
+    }
+    const filtered = allShots.filter(s => s.game === activeGame);
+    return shuffled ? pickRandomSample(filtered, filtered.length) : filtered;
+  }
+
   function buildFilters(){
     const counts = new Map();
     allShots.forEach(s => counts.set(s.game, (counts.get(s.game) || 0) + 1));
@@ -635,7 +837,7 @@
       btn.innerHTML = `${g}<span class="cnt">${count}</span>`;
       btn.addEventListener('click', () => {
         activeGame = g;
-        currentList = g === 'All' ? allShots.slice() : allShots.filter(s => s.game === g);
+        currentList = getListForSelection(false);
         buildFilters();
         renderCurrent();
       });
@@ -650,14 +852,20 @@
 
     const ROW_COUNT = 3;
     const SPEEDS = [44, 36, 48]; // px/sec per row
+    const reelSource = currentList.slice(0, 60);
     const buckets = Array.from({ length: ROW_COUNT }, () => []);
-    currentList.forEach((shot, idx) => {
+    reelSource.forEach((shot, idx) => {
       buckets[idx % ROW_COUNT].push({ shot, idx });
     });
 
+    const trackGoal = Math.min(reelSource.length, 21);
+    const label = activeGame === 'All' ? 'loading curated showcase' : `loading ${activeGame}`;
+    const prog = beginLoadProgress(label, trackGoal);
+    const trackedIds = new Set();
+
     buckets.forEach((items, r) => {
       if(!items.length) return;
-      // Ensure enough cards per row so seamless loop never shows a gap on ultrawide monitors
+
       const filled = items.slice();
       while(filled.length < 6) filled.push(...items);
 
@@ -667,9 +875,9 @@
       const track = document.createElement('div');
       track.className = 'reel-track';
 
-      // Duplicate track once (A + A) for seamless half-width infinite loop
+      // duplicate track once (A + A) for seamless half-width infinite loop
       const doubled = [...filled, ...filled];
-      doubled.forEach(({ shot, idx }) => {
+      doubled.forEach(({ shot, idx }, pos) => {
         const card = document.createElement('div');
         card.className = 'reel-card';
         card.tabIndex = 0;
@@ -677,24 +885,27 @@
         card.setAttribute('aria-label', `${shot.game} — Frame ${idx + 1}`);
 
         const img = document.createElement('img');
-        img.src = shot.src;
-        img.alt = shot.caption ? `${shot.game} — ${shot.caption}` : `${shot.game} screenshot`;
         img.decoding = 'async';
-        img.addEventListener('load', () => img.classList.add('loaded'));
-        if(img.complete) img.classList.add('loaded');
+        img.alt = shot.caption ? `${shot.game} — ${shot.caption}` : `${shot.game} screenshot`;
+
+        const shouldTrack = pos < filled.length && trackedIds.size < trackGoal && !trackedIds.has(shot.id);
+        if(shouldTrack) trackedIds.add(shot.id);
+
+        bindPopReveal(card, img, prog.gen, shouldTrack ? prog.tick : null, 620);
+        img.src = shot.src;
 
         card.appendChild(img);
         card.addEventListener('mouseenter', () => startHoverCharge(card, shot, idx));
         card.addEventListener('mouseleave', () => cancelHoverPreview());
         card.addEventListener('click', () => {
           cancelHoverPreview();
-          openLightbox(idx);
+          openLightbox(idx, currentList);
         });
         card.addEventListener('keydown', e => {
           if(e.key === 'Enter' || e.key === ' '){
             e.preventDefault();
             cancelHoverPreview();
-            openLightbox(idx);
+            openLightbox(idx, currentList);
           }
         });
 
@@ -713,9 +924,16 @@
     });
   }
 
-  function renderGrid(){
-    grid.innerHTML = '';
-    currentList.forEach((shot, i) => {
+  let gridRenderedCount = 0;
+  let gridObserver = null;
+
+  function appendGridBatch(prog, maxTrack){
+    const start = gridRenderedCount;
+    const end = Math.min(currentList.length, start + GRID_BATCH);
+    if(start >= end) return;
+
+    for(let i = start; i < end; i++){
+      const shot = currentList[i];
       const card = document.createElement('div');
       card.className = 'frame-card';
       card.tabIndex = 0;
@@ -723,12 +941,13 @@
       card.setAttribute('aria-label', `${shot.game} — Frame ${i + 1}`);
 
       const img = document.createElement('img');
-      img.src = shot.src;
-      img.alt = shot.caption ? `${shot.game} — ${shot.caption}` : `${shot.game} screenshot`;
-      img.loading = 'lazy';
+      img.loading = i < 12 ? 'eager' : 'lazy';
       img.decoding = 'async';
-      img.addEventListener('load', () => img.classList.add('loaded'));
-      if(img.complete) img.classList.add('loaded');
+      img.alt = shot.caption ? `${shot.game} — ${shot.caption}` : `${shot.game} screenshot`;
+
+      const trackIt = prog && i < maxTrack;
+      bindPopReveal(card, img, prog ? prog.gen : renderGen, trackIt ? prog.tick : null, 480);
+      img.src = shot.src;
 
       const meta = document.createElement('div');
       meta.className = 'frame-meta';
@@ -745,12 +964,39 @@
 
       card.appendChild(img);
       card.appendChild(meta);
-      card.addEventListener('click', () => openLightbox(i));
+      card.addEventListener('click', () => openLightbox(i, currentList));
       card.addEventListener('keydown', e => {
-        if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openLightbox(i); }
+        if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openLightbox(i, currentList); }
       });
       grid.appendChild(card);
-    });
+    }
+    gridRenderedCount = end;
+  }
+
+  function renderGrid(){
+    grid.innerHTML = '';
+    gridRenderedCount = 0;
+    if(gridObserver){ gridObserver.disconnect(); gridObserver = null; }
+    if(!currentList.length) return;
+
+    const firstTrack = Math.min(currentList.length, 15);
+    const label = activeGame === 'All' ? 'loading all frames' : `loading ${activeGame}`;
+    const prog = beginLoadProgress(label, firstTrack);
+
+    appendGridBatch(prog, firstTrack);
+
+    if(gridRenderedCount < currentList.length){
+      gridObserver = new IntersectionObserver(entries => {
+        if(entries.some(e => e.isIntersecting)){
+          appendGridBatch(null, 0);
+          if(gridRenderedCount >= currentList.length && gridObserver){
+            gridObserver.disconnect();
+            gridObserver = null;
+          }
+        }
+      }, { rootMargin: '500px' });
+      gridObserver.observe(gridSentinel);
+    }
   }
 
   function renderCurrent(){
@@ -759,11 +1005,13 @@
       wrap.classList.add('is-reel');
       reelWrap.style.display = 'flex';
       grid.style.display = 'none';
+      gridSentinel.style.display = 'none';
       renderReel();
     } else {
       wrap.classList.remove('is-reel');
       reelWrap.style.display = 'none';
       grid.style.display = 'grid';
+      gridSentinel.style.display = 'block';
       grid.classList.remove('mode-wide', 'mode-cinema');
       if(activeMode === 'wide') grid.classList.add('mode-wide');
       if(activeMode === 'cinema') grid.classList.add('mode-cinema');
@@ -771,36 +1019,35 @@
     }
   }
 
-  // View mode switcher (Reel / Grid / Wide / Cinema)
+  // view mode switcher (keep reel default)
   modeBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      activeMode = btn.getAttribute('data-mode');
+      const nextMode = btn.getAttribute('data-mode');
+      if(nextMode === activeMode) return;
+      activeMode = nextMode;
       modeBtns.forEach(b => b.classList.toggle('active', b === btn));
+      currentList = getListForSelection(false);
       renderCurrent();
     });
   });
 
-  // Shuffle button
+  // shuffle button - pulls 46 fresh random shots from the full archive when in All+Reel
   shuffleBtn.addEventListener('click', () => {
-    for(let i = currentList.length - 1; i > 0; i--){
-      const j = Math.floor(Math.random() * (i + 1));
-      [currentList[i], currentList[j]] = [currentList[j], currentList[i]];
-    }
+    currentList = getListForSelection(true);
     renderCurrent();
   });
 
-  // Lightbox logic
   function showLightboxFrame(index){
-    if(!currentList.length) return;
-    lbIndex = (index + currentList.length) % currentList.length;
-    const shot = currentList[lbIndex];
+    if(!lbList.length) return;
+    lbIndex = (index + lbList.length) % lbList.length;
+    const shot = lbList[lbIndex];
 
     lbImg.style.opacity = '0.35';
     lbImg.src = shot.src;
     lbImg.alt = shot.caption ? `${shot.game} — ${shot.caption}` : `${shot.game} screenshot`;
     lbImg.onload = () => { lbImg.style.opacity = '1'; };
 
-    const counterText = `${String(lbIndex + 1).padStart(2, '0')} / ${String(currentList.length).padStart(2, '0')}`;
+    const counterText = `${String(lbIndex + 1).padStart(2, '0')} / ${String(lbList.length).padStart(2, '0')}`;
     renderMetaLine(lbInfo, shot, counterText);
     lbRaw.href = shot.src;
 
@@ -809,14 +1056,15 @@
     }
 
     // Preload adjacent frames for instant arrow navigation
-    const nextShot = currentList[(lbIndex + 1) % currentList.length];
-    const prevShot = currentList[(lbIndex - 1 + currentList.length) % currentList.length];
+    const nextShot = lbList[(lbIndex + 1) % lbList.length];
+    const prevShot = lbList[(lbIndex - 1 + lbList.length) % lbList.length];
     if(nextShot) new Image().src = nextShot.src;
     if(prevShot) new Image().src = prevShot.src;
   }
 
-  function openLightbox(index){
+  function openLightbox(index, list){
     cancelHoverPreview();
+    lbList = list || currentList;
     showLightboxFrame(index);
     lb.classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -838,9 +1086,13 @@
   });
 
   lbCopyLink.addEventListener('click', () => {
-    navigator.clipboard?.writeText(window.location.href).then(() => {
+    const shot = lbList[lbIndex];
+    const shareUrl = (shot && shot.id)
+      ? `https://rwyn.app/gallery/s/${encodeURIComponent(shot.id)}/`
+      : window.location.href;
+    navigator.clipboard?.writeText(shareUrl).then(() => {
       lbCopyLink.textContent = 'Copied ✓';
-      setTimeout(() => { lbCopyLink.textContent = 'Copy Link'; }, 1400);
+      setTimeout(() => { lbCopyLink.textContent = 'Share Link'; }, 1400);
     });
   });
 
@@ -865,11 +1117,16 @@
   buildFilters();
   renderCurrent();
 
-  // Deep-link support: open matching shot if URL has #id
+  // Deep-link support: open ANY shot from the full archive if URL has #id
   if(location.hash){
-    const targetId = location.hash.slice(1);
-    const found = currentList.findIndex(s => s.id === targetId);
-    if(found !== -1) openLightbox(found);
+    const targetId = decodeURIComponent(location.hash.slice(1));
+    const inCurrent = currentList.findIndex(s => s.id === targetId);
+    if(inCurrent !== -1){
+      openLightbox(inCurrent, currentList);
+    } else {
+      const inAll = allShots.findIndex(s => s.id === targetId);
+      if(inAll !== -1) openLightbox(inAll, allShots);
+    }
   }
 })();
 </script>
