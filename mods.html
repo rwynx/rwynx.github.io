@@ -69,6 +69,12 @@
           "position": 1,
           "name": "Night City (Titanfall 2 Angel City Overhaul)",
           "url": "https://rwyn.app/mods/nightCity.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "NIKKE Modding Wiki",
+          "url": "https://nikkemodding.rwyn.app/"
         }
       ]
     }
@@ -85,7 +91,8 @@
   header.page-head nav.main-nav ul{ gap:26px; }
 
   .mods-wrap{ position:relative; z-index:2; min-height:78vh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:26px; padding:4vh 6vw 8vh; }
-  .mods-grid{ display:flex; gap:34px; flex-wrap:wrap; justify-content:center; align-items:stretch; max-width:1200px; }
+  /* 4 cards per row on wide screens, stepping down cleanly like apps.html */
+  .mods-grid{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:26px; align-items:stretch; width:100%; max-width:1500px; }
 
   .go-back a{
     display:inline-flex; align-items:center; gap:8px; font-family:'JetBrains Mono',monospace; font-weight:600; font-size:clamp(18px,2.6vw,24px);
@@ -95,14 +102,15 @@
   .go-back a:hover{ opacity:1; transform:translateX(-4px); }
 
   .big-card{
-    position:relative; width:min(30vw, 340px); aspect-ratio:3/4; border-radius:20px; overflow:hidden;
+    position:relative; width:100%; aspect-ratio:3/4; border-radius:20px; overflow:hidden;
     background:var(--card-bg); border:1px solid var(--card-border);
     transition:transform .5s cubic-bezier(.16,1,.3,1), box-shadow .5s ease, border-color .5s ease;
   }
   .big-card.clickable{ cursor:pointer; }
-  .big-card:hover{ transform:translateY(-6px) scale(1.03); box-shadow:0 30px 70px -25px rgba(155,109,255,.5); border-color:rgba(155,109,255,.55); }
-  .big-card.wip{ opacity:.62; }
+  .big-card:hover{ transform:translateY(-6px) scale(1.02); box-shadow:0 30px 70px -25px rgba(155,109,255,.5); border-color:rgba(155,109,255,.55); }
+  .big-card.wip{ opacity:.58; }
   .big-card.wip:hover{ transform:none; box-shadow:none; border-color:var(--card-border); }
+  .big-card.abandoned .badge{ color:#ff9eb5; border-color:rgba(255,110,150,.35); background:rgba(42,10,22,.58); }
 
   .big-card .slide{ position:absolute; inset:0; opacity:0; transition:opacity 1.2s ease; background-size:cover; background-position:center; }
   .big-card .slide.on{opacity:1;}
@@ -127,7 +135,9 @@
   .dots span{width:5px; height:5px; border-radius:50%; background:rgba(255,255,255,.3); transition:background .3s ease;}
   .dots span.on{background:var(--pink);}
 
-  @media(max-width:720px){ .big-card{width:100%; max-width:360px; aspect-ratio:4/5;} }
+  @media(max-width:1360px){ .mods-grid{ grid-template-columns:repeat(3, minmax(0,1fr)); } }
+  @media(max-width:960px){ .mods-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); } }
+  @media(max-width:600px){ .mods-grid{ grid-template-columns:minmax(0,1fr); max-width:380px; } .big-card{ aspect-ratio:4/5; } }
 </style>
 </head>
 <body>
@@ -190,8 +200,14 @@ const mods = [
       {label:'Modworkshop ↗', url:'https://modworkshop.net/mod/54379'}
     ]
   },
-  { tag:'fallout 4', name:'Photo Mode Rework', wip:true, badge:'in progress' },
-  { tag:'cyberpunk 2077', name:'C77 Asset Recycler', wip:true, badge:'testing' }
+  {
+    tag:'fallout 4', name:'Photo Mode Rework', wip:true, abandoned:true, badge:'abandoned',
+    desc:'Someone else made a much better one already, so I lost the motivation to keep going with this.'
+  },
+  {
+    tag:'cyberpunk 2077', name:'C77 Asset Recycler', wip:true, abandoned:true, badge:'abandoned',
+    desc:"The game changed a lot since I started this, and I just don't have the time to refactor everything these days."
+  }
 ];
 
 const grid = document.getElementById('modsGrid');
@@ -199,7 +215,7 @@ const wikiCard = document.getElementById('wikiCard');
 
 mods.forEach((mod, i)=>{
   const card = document.createElement('div');
-  card.className = 'big-card' + (mod.wip ? ' wip' : '') + (mod.pageUrl ? ' clickable' : '');
+  card.className = 'big-card' + (mod.wip ? ' wip' : '') + (mod.abandoned ? ' abandoned' : '') + (mod.pageUrl ? ' clickable' : '');
 
   if(mod.wip){
     card.innerHTML = `
@@ -209,9 +225,11 @@ mods.forEach((mod, i)=>{
       <div class="meta">
         <span class="tag">${mod.tag}</span>
         <div class="name">${mod.name}</div>
+        ${mod.desc ? `<div class="desc">${mod.desc}</div>` : ''}
       </div>
     `;
-    grid.insertBefore(card, wikiCard);
+    // Put abandoned/wip cards AFTER NIKKE Modding Wiki so Night City and the Wiki sit side by side
+    grid.appendChild(card);
     return;
   }
 
