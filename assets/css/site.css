@@ -60,7 +60,7 @@ section h2.section-title{
 section h2.section-title::after{content:''; flex:1; height:1px; background:linear-gradient(90deg,var(--card-border),transparent);}
 
 .brand{display:flex; align-items:center; gap:12px;}
-.brand img{width:40px; height:40px; border-radius:9px; opacity:.9;}
+.brand img{width:48px; height:48px; object-fit:contain; opacity:.95;}
 .brand h1, h1.page-title{
   font-size:clamp(38px,6.5vw,56px);
   font-weight:600; letter-spacing:-.02em;
